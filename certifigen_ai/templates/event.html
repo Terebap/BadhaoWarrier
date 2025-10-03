@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Create Event - EventEye{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="container">
+            <h1 class="dashboard-title">Create New Event</h1>
+            <p class="dashboard-subtitle">Set up your event and start generating certificates</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content-area">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Event Details</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST" class="event-form">
+                        <div class="form-group">
+                            <label for="title" class="form-label">Event Title *</label>
+                            <input type="text" id="title" name="title" class="form-input" required 
+                                   placeholder="e.g., AI Conference 2024">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea id="description" name="description" class="form-input form-textarea" 
+                                      placeholder="Brief description of your event..." rows="4"></textarea>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="date" class="form-label">Event Date *</label>
+                                <input type="date" id="date" name="date" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" id="location" name="location" class="form-input" 
+                                       placeholder="e.g., Virtual Event, Conference Center">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="template" class="form-label">Certificate Template</label>
+                            <select id="template" name="template" class="form-input form-select">
+                                <option value="professional">Professional</option>
+                                <option value="elegant">Elegant</option>
+                                <option value="modern">Modern</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-calendar-plus"></i>
+                                Create Event
+                            </button>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Template Preview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Template Preview</h2>
+                </div>
+                <div class="card-body">
+                    <div class="template-preview">
+                        <div class="certificate-demo" id="templatePreview">
+                            <div class="certificate-header">
+                                <div class="certificate-badge">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <h4>CERTIFICATE OF PARTICIPATION</h4>
+                            </div>
+                            <div class="certificate-body">
+                                <div class="participant-name">John Smith</div>
+                                <div class="certificate-text">has successfully completed</div>
+                                <div class="event-title" id="previewEventTitle">Your Event Title</div>
+                                <div class="certificate-details">
+                                    <div class="detail">
+                                        <i class="fas fa-calendar"></i>
+                                        <span id="previewEventDate">December 15, 2024</span>
+                                    </div>
+                                    <div class="detail">
+                                        <i class="fas fa-qrcode"></i>
+                                        <span>Verified Digital Certificate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.template-preview {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+// Update preview in real-time
+document.getElementById('title').addEventListener('input', function() {
+    document.getElementById('previewEventTitle').textContent = this.value || 'Your Event Title';
+});
+
+document.getElementById('date').addEventListener('change', function() {
+    if (this.value) {
+        const date = new Date(this.value);
+        const formatted = date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        document.getElementById('previewEventDate').textContent = formatted;
+    }
+});
+
+// Set minimum date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('date').min = today;
+</script>
+{% endblock %}

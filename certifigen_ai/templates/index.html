@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEye - AI-Powered Certificate Automation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-primary">EventEye</span>
+                    <span class="logo-subtitle">Certificates</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="/dashboard" class="btn-primary nav-cta">
+                    <i class="fas fa-rocket"></i>
+                    Launch Dashboard
+                </a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-glow"></div>
+            <div class="hero-particles"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Trusted by 10,000+ Event Organizers</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-gradient">AI-Powered Certificate</span>
+                    <span class="title-main">Automation Platform</span>
+                </h1>
+                <p class="hero-subtitle">Generate, verify, and distribute thousands of professional certificates in minutes—not hours. Eliminate manual work with intelligent automation.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Accuracy Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Certificates/Hour</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="/dashboard" class="btn-primary btn-large">
+                        <i class="fas fa-bolt"></i>
+                        Start Free Trial
+                    </a>
+                    <a href="#demo" class="btn-secondary btn-large">
+                        <i class="fas fa-play-circle"></i>
+                        Watch Demo
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <p>Trusted by leading organizations</p>
+                    <div class="trust-logos">
+                        <div class="trust-logo">TechCrunch</div>
+                        <div class="trust-logo">Google</div>
+                        <div class="trust-logo">Microsoft</div>
+                        <div class="trust-logo">IBM</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-container">
+                    <div class="certificate-showcase">
+                        <div class="certificate-card certificate-main">
+                            <div class="certificate-header">
+                                <div class="certificate-badge">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <h4>CERTIFICATE OF EXCELLENCE</h4>
+                            </div>
+                            <div class="certificate-body">
+                                <div class="participant-name">Sarah Johnson</div>
+                                <div class="certificate-text">has successfully completed the</div>
+                                <div class="event-title">AI Innovation Summit 2024</div>
+                                <div class="certificate-details">
+                                    <div class="detail">
+                                        <i class="fas fa-calendar"></i>
+                                        <span>December 15, 2024</span>
+                                    </div>
+                                    <div class="detail">
+                                        <i class="fas fa-qrcode"></i>
+                                        <span>Verified Digital Certificate</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="certificate-footer">
+                                <div class="signature">
+                                    <div class="sig-line"></div>
+                                    <div class="sig-name">EventEye Team</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="floating-card card-1">
+                            <i class="fas fa-check-circle"></i>
+                            <span>AI Verified</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure QR</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-bolt"></i>
+                            <span>Instant Delivery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Enterprise-Grade Features</h2>
+                <p>Everything you need to automate certificate management at scale</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon-bg"></div>
+                        <i class="fas fa-robot feature-icon"></i>
+                    </div>
+                    <h3>AI-Powered Verification</h3>
+                    <p>Advanced machine learning algorithms automatically detect and correct spelling errors, ensuring professional accuracy for every certificate.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Intelligent name correction</li>
+                        <li><i class="fas fa-check"></i> Duplicate detection</li>
+                        <li><i class="fas fa-check"></i> Format standardization</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon-bg"></div>
+                        <i class="fas fa-bolt feature-icon"></i>
+                    </div>
+                    <h3>Bulk Generation Engine</h3>
+                    <p>Process thousands of certificates simultaneously with our high-performance generation engine and customizable templates.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Parallel processing</li>
+                        <li><i class="fas fa-check"></i> Template library</li>
+                        <li><i class="fas fa-check"></i> Brand customization</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon-bg"></div>
+                        <i class="fas fa-paper-plane feature-icon"></i>
+                    </div>
+                    <h3>Multi-Channel Delivery</h3>
+                    <p>Reach participants through their preferred channels with integrated email, WhatsApp, and direct download options.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Email automation</li>
+                        <li><i class="fas fa-check"></i> WhatsApp integration</li>
+                        <li><i class="fas fa-check"></i> Delivery tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon-bg"></div>
+                        <i class="fas fa-chart-bar feature-icon"></i>
+                    </div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Monitor certificate delivery, track engagement, and gain insights with our comprehensive dashboard and reporting tools.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Live status tracking</li>
+                        <li><i class="fas fa-check"></i> Engagement analytics</li>
+                        <li><i class="fas fa-check"></i> Exportable reports</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon-bg"></div>
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-level security with encrypted certificates, verifiable QR codes, and blockchain-based authenticity verification.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Blockchain verification</li>
+                        <li><i class="fas fa-check"></i> Encrypted storage</li>
+                        <li><i class="fas fa-check"></i> Fraud prevention</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon-bg"></div>
+                        <i class="fas fa-sync feature-icon"></i>
+                    </div>
+                    <h3>API Integration</h3>
+                    <p>Seamlessly integrate with your existing event management systems, CRMs, and learning platforms.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> RESTful API</li>
+                        <li><i class="fas fa-check"></i> Webhook support</li>
+                        <li><i class="fas fa-check"></i> Custom workflows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple Four-Step Process</h2>
+                <p>Get from participant list to delivered certificates in under 10 minutes</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-line"></div>
+                <div class="step">
+                    <div class="step-indicator">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Upload Participant List</h3>
+                        <p>Simply upload your CSV file with participant names and emails. Our AI automatically verifies and formats all entries.</p>
+                        <div class="step-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Supports Excel, CSV, Google Sheets</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-indicator">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Customize Design</h3>
+                        <p>Choose from professionally designed templates or create your own custom certificate design with our drag-and-drop editor.</p>
+                        <div class="step-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Brand customization & templates</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-indicator">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>AI Processing & Generation</h3>
+                        <p>Our system automatically generates personalized certificates with unique QR codes and verifies all data for accuracy.</p>
+                        <div class="step-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Instant generation with QR codes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-indicator">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Bulk Delivery & Tracking</h3>
+                        <p>Send certificates automatically via email or WhatsApp, and track delivery status in real-time through your dashboard.</p>
+                        <div class="step-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Multi-channel delivery with analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trusted by Event Organizers Worldwide</h2>
+                <p>See how teams are transforming their certificate processes</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"EventEye saved us over 40 hours of manual work for our 5,000-attendee conference. The AI name verification caught errors we would have missed!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Jennifer Martinez</div>
+                            <div class="author-role">Event Director, TechGlobal Summit</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The bulk WhatsApp delivery feature was a game-changer for our international events. Participants loved receiving certificates instantly on their phones."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Alex Thompson</div>
+                            <div class="author-role">CEO, EduConnect Worldwide</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Professional certificates used to take days. Now we deliver thousands in minutes. The dashboard tracking gives us complete visibility."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Sarah Chen</div>
+                            <div class="author-role">Operations Manager, Innovation Labs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Certificate Process?</h2>
+                <p>Join 10,000+ event organizers who save hundreds of hours monthly with EventEye</p>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <i class="fas fa-check"></i>
+                        <span>No credit card required</span>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Free 14-day trial</span>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Setup in 5 minutes</span>
+                    </div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="/dashboard" class="btn-primary btn-large btn-glow">
+                        <i class="fas fa-bolt"></i>
+                        Start Free Trial
+                    </a>
+                    <a href="#demo" class="btn-secondary btn-large">
+                        <i class="fas fa-calendar"></i>
+                        Schedule Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-certificate"></i>
+                        <span>EventEye</span>
+                    </div>
+                    <p>Revolutionizing certificate management with AI-powered automation for event organizers worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">API</a>
+                    <a href="#">Integrations</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Community</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EventEye Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

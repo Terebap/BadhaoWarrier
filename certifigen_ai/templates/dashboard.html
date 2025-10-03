@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EventEye Certificates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-certificate"></i>
+                <span>EventEye Dashboard</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#events">My Events</a>
+                <a href="#create">Create New</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-header">
+        <div class="container">
+            <h1>Certificate Automation Dashboard</h1>
+            <p>Manage your events and automate certificate distribution</p>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <!-- Create Event Form -->
+        <div class="event-form">
+            <h2><i class="fas fa-plus-circle"></i> Create New Event</h2>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" required placeholder="e.g., AI Conference 2024">
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventOrganizer">Organizer Name</label>
+                    <input type="text" id="eventOrganizer" required placeholder="e.g., EventEye Team">
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-calendar-plus"></i>
+                    Create Event
+                </button>
+            </form>
+        </div>
+
+        <!-- Upload Participants -->
+        <div class="upload-section">
+            <h2><i class="fas fa-upload"></i> Upload Participants</h2>
+            <div class="upload-area" onclick="document.getElementById('participantFile').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Click to upload participant CSV file</p>
+                <p><small>Required columns: Name, Email</small></p>
+            </div>
+            <input type="file" id="participantFile" accept=".csv" style="display: none;">
+            
+            <div class="participant-list" id="participantList">
+                <!-- Participants will be listed here after upload -->
+            </div>
+        </div>
+
+        <!-- Generate Certificates -->
+        <div class="results-section">
+            <h2><i class="fas fa-rocket"></i> Generate & Send Certificates</h2>
+            <p>Ready to generate certificates for all verified participants?</p>
+            <button class="btn-large" onclick="generateCertificates()">
+                <i class="fas fa-bolt"></i>
+                Generate All Certificates
+            </button>
+            
+            <div id="generationResults">
+                <!-- Results will be shown here -->
+            </div>
+        </div>
+
+        <!-- Events List -->
+        <div class="events-list">
+            <h2><i class="fas fa-history"></i> Your Events</h2>
+            {% if events %}
+                {% for event_id, event in events.items() %}
+                <div class="event-item">
+                    <h3>{{ event.name }}</h3>
+                    <p>Date: {{ event.date }} | Participants: {{ event.participant_count }} | Sent: {{ event.certificates_sent }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No events created yet. Create your first event above!</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='
